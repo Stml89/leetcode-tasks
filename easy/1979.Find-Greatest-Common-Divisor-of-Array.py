@@ -51,6 +51,18 @@ def findGCD(nums: List[int]) -> int:
     return gcd(mn, mx)
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+def findGCD1(nums: List[int]) -> int:
+    mn = mx = nums[0]
+
+    for num in nums:
+        mn = min(mn, num)
+        mx = max(mx, num)
+
+    return gcd(mn, mx)
+
+
 assert findGCD([2, 5, 6, 9, 10]) == 2
 assert findGCD([7, 5, 6, 8, 3]) == 1
 assert findGCD([3, 3]) == 3
