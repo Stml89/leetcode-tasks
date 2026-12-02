@@ -61,6 +61,17 @@ def minimumDifference(nums: List[int], k: int) -> int:
     return int(min_diff)
 
 
+# Time Complexity: O(n log n)
+# Space Complexity: O(n)
+def minimumDifference1(nums: List[int], k: int) -> int:
+    nums.sort()
+
+    return min(
+        nums[i + k - 1] - nums[i]
+        for i in range(len(nums) - k + 1)
+    )
+
+
 assert minimumDifference([90], 1) == 0
 assert minimumDifference([9, 4, 1, 7], 2) == 2
 assert minimumDifference([1, 2, 3], 3) == 2
