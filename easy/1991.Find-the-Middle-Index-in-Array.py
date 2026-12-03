@@ -58,6 +58,28 @@ def findMiddleIndex(nums: List[int]) -> int:
     return -1
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def findMiddleIndex1(nums: List[int]) -> int:
+    n = len(nums)
+    prefix = [0] * n
+    prefix[0] = nums[0]
+
+    for i in range(1, n):
+        prefix[i] = prefix[i - 1] + nums[i]
+
+    total = prefix[-1]
+
+    for i in range(n):
+        left_sum = prefix[i - 1] if i > 0 else 0
+        right_sum = total - prefix[i]
+
+        if left_sum == right_sum:
+            return i
+
+    return -1
+
+
 assert findMiddleIndex([2, 3, -1, 8, 4]) == 3
 assert findMiddleIndex([1, -1, 4]) == 2
 assert findMiddleIndex([2, 5]) == -1
