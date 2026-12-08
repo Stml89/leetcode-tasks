@@ -52,6 +52,19 @@ def reversePrefix(word: str, ch: str) -> str:
     return word[:index + 1][::-1] + word[index + 1:]
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def reversePrefix1(word: str, ch: str) -> str:
+    index = word.find(ch)
+
+    if index == -1:
+        return word
+
+    prefix = ''.join(reversed(word[:index + 1]))
+
+    return prefix + word[index + 1:]
+
+
 assert reversePrefix("abcdefd", "d") == "dcbaefd"
 assert reversePrefix("xyxzxe", "z") == "zxyxxe"
 assert reversePrefix("abcd", "z") == "abcd"
