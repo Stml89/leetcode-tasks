@@ -65,6 +65,26 @@ def reversePrefix1(word: str, ch: str) -> str:
     return prefix + word[index + 1:]
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def reversePrefix2(word: str, ch: str) -> str:
+    chars = list(word)
+
+    right = word.find(ch)
+
+    if right == -1:
+        return word
+
+    left = 0
+
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+
+    return ''.join(chars)
+
+
 assert reversePrefix("abcdefd", "d") == "dcbaefd"
 assert reversePrefix("xyxzxe", "z") == "zxyxxe"
 assert reversePrefix("abcd", "z") == "abcd"
