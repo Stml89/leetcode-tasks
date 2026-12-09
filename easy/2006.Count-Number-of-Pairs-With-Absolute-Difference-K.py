@@ -41,6 +41,7 @@ Hint 2
 Can we use a nested for loop to solve this problem?
 """
 from typing import List
+from collections import defaultdict
 
 
 # Time Complexity: O(n^2), where n - length of nums
@@ -52,6 +53,19 @@ def countKDifference(nums: List[int], k: int) -> int:
         for j in range(i + 1, len(nums)):
             if abs(nums[i] - nums[j]) == k:
                 count += 1
+
+    return count
+
+
+# Time Complexity: O(n), where n - length of nums
+# Space Complexity: O(n), where n - length of nums
+def countKDifference1(nums: List[int], k: int) -> int:
+    freq = defaultdict(int)
+    count = 0
+
+    for num in nums:
+        count += freq[num - k] + freq[num + k]
+        freq[num] += 1
 
     return count
 
