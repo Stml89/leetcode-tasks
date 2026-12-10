@@ -75,6 +75,12 @@ def finalValueAfterOperations1(operations: List[str]) -> int:
     return x
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+def finalValueAfterOperations2(operations: List[str]) -> int:
+    return sum(1 if '+' in operation else -1 for operation in operations)
+
+
 assert finalValueAfterOperations(["--X", "X++", "X++"]) == 1
 assert finalValueAfterOperations(["++X", "++X", "X++"]) == 3
 assert finalValueAfterOperations(["X++", "++X", "--X", "X--"]) == 0
