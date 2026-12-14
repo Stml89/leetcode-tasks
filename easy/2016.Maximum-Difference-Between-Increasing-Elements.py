@@ -53,6 +53,21 @@ def maximumDifference(nums: List[int]) -> int:
     return max_diff
 
 
+# Time Complexity: O(n), where n - length of nums
+# Space Complexity: O(1)
+def maximumDifference1(nums: List[int]) -> int:
+    min_num = nums[0]
+    max_diff = -1
+
+    for i in range(1, len(nums)):
+        if nums[i] > min_num:
+            max_diff = max(max_diff, nums[i] - min_num)
+
+        min_num = min(min_num, nums[i])
+
+    return max_diff
+
+
 assert maximumDifference([7, 1, 5, 4]) == 4
 assert maximumDifference([9, 4, 3, 2]) == -1
 assert maximumDifference([1, 5, 2, 10]) == 9
