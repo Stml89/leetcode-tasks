@@ -52,6 +52,27 @@ def construct2DArray(original: List[int], m: int, n: int) -> List[List[int]]:
     return [original[i:i + n] for i in range(0, len(original), n)]
 
 
+# Time Complexity: O(m * n)
+# Space Complexity: O(m * n)
+def construct2DArray1(original: List[int], m: int, n: int) -> List[List[int]]:
+    if len(original) != m * n:
+        return []
+
+    result: List[List[int]] = []
+    i = 0
+
+    for _ in range(m):
+        row: List[int] = []
+
+        for _ in range(n):
+            row.append(original[i])
+            i += 1
+
+        result.append(row)
+
+    return result
+
+
 assert construct2DArray([1, 2, 3, 4], 2, 2) == [[1, 2], [3, 4]]
 assert construct2DArray([1, 2, 3], 1, 3) == [[1, 2, 3]]
 assert construct2DArray([1, 2], 1, 1) == []
