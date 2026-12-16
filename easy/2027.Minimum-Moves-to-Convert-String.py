@@ -52,6 +52,24 @@ def minimumMoves(s: str) -> int:
     return moves
 
 
+# Time Complexity: O(n), where n - length of s
+# Space Complexity: O(1)
+def minimumMoves1(s: str) -> int:
+    moves = 0
+    count = 0
+
+    for char in s:
+        if char == 'X':
+            count += 1
+        else:
+            moves += (count + 2) // 3
+            count = 0
+
+    moves += (count + 2) // 3
+
+    return moves
+
+
 assert minimumMoves("XXX") == 1
 assert minimumMoves("XXOX") == 2
 assert minimumMoves("OOOO") == 0
