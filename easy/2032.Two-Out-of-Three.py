@@ -60,6 +60,20 @@ def twoOutOfThree1(nums1: List[int], nums2: List[int], nums3: List[int]) -> List
     return [num for num, count in freq.items() if count >= 2]
 
 
+# Time Complexity: O(n1 + n2 + n3)
+# Space Complexity: O(n1 + n2 + n3)
+def twoOutOfThree2(nums1: List[int], nums2: List[int], nums3: List[int]) -> List[int]:
+    sets = [set(nums1), set(nums2), set(nums3)]
+
+    result: List[int] = []
+
+    for num in sets[0] | sets[1] | sets[2]:
+        if sum(num in s for s in sets) >= 2:
+            result.append(num)
+
+    return result
+
+
 assert set(twoOutOfThree([1, 1, 3, 2], [2, 3], [3])) == {2, 3}
 assert set(twoOutOfThree([3, 1], [2, 3], [1, 2])) == {1, 2, 3}
 assert twoOutOfThree([1, 2, 2], [4, 3, 3], [5]) == []
