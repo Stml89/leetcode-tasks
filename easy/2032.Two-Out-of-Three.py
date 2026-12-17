@@ -35,6 +35,7 @@ Hint 2
 Can we count the frequencies of the elements in each array?
 """
 from typing import List
+from collections import defaultdict
 
 
 # Time Complexity: O(n1 + n2 + n3), where n1, n2, n3 - lengths of the arrays
@@ -45,6 +46,18 @@ def twoOutOfThree(nums1: List[int], nums2: List[int], nums3: List[int]) -> List[
     s3 = set(nums3)
 
     return list((s1 & s2) | (s1 & s3) | (s2 & s3))
+
+
+# Time Complexity: O(n1 + n2 + n3)
+# Space Complexity: O(u)
+def twoOutOfThree1(nums1: List[int], nums2: List[int], nums3: List[int]) -> List[int]:
+    freq: defaultdict[int, int] = defaultdict(int)
+
+    for nums in (nums1, nums2, nums3):
+        for num in set(nums):
+            freq[num] += 1
+
+    return [num for num, count in freq.items() if count >= 2]
 
 
 assert set(twoOutOfThree([1, 1, 3, 2], [2, 3], [3])) == {2, 3}
