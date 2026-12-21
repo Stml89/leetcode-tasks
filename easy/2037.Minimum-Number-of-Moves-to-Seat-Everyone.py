@@ -66,6 +66,20 @@ def minMovesToSeat(seats: List[int], students: List[int]) -> int:
     return sum(abs(seat - student) for seat, student in zip(seats, students))
 
 
+# Time Complexity: O(n log n)
+# Space Complexity: O(n)
+def minMovesToSeat1(seats: List[int], students: List[int]) -> int:
+    seats.sort()
+    students.sort()
+
+    moves = 0
+
+    for i in range(len(seats)):
+        moves += abs(seats[i] - students[i])
+
+    return moves
+
+
 assert minMovesToSeat([3, 1, 5], [2, 7, 4]) == 4
 assert minMovesToSeat([4, 1, 5, 9], [1, 3, 2, 6]) == 7
 assert minMovesToSeat([2, 2, 6, 6], [1, 3, 2, 6]) == 4
