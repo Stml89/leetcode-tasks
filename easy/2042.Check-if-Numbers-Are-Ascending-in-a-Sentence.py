@@ -71,6 +71,25 @@ def areNumbersAscending1(s: str) -> bool:
     return all(a < b for a, b in zip(nums, nums[1:]))
 
 
+# Time Complexity: O(n), where n - length of s
+# Space Complexity: O(1)
+def areNumbersAscending2(s: str) -> bool:
+    prev = 0
+    num = 0
+
+    for char in s + ' ':
+        if char.isdigit():
+            num = num * 10 + int(char)
+        elif num > 0:
+            if num <= prev:
+                return False
+
+            prev = num
+            num = 0
+
+    return True
+
+
 assert areNumbersAscending("1 box has 3 blue 4 red 6 green and 12 yellow marbles") is True
 assert areNumbersAscending("hello world 5 x 5") is False
 assert areNumbersAscending("sunset is at 7 51 pm overnight lows will be in the low 50 and 60 s") is False
