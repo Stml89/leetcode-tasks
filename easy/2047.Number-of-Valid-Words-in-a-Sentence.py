@@ -85,6 +85,36 @@ def countValidWords(sentence: str) -> int:
     return count
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def countValidWords1(sentence: str) -> int:
+    def is_valid(word: str) -> bool:
+        if any(char.isdigit() for char in word):
+            return False
+
+        if word.count('-') > 1:
+            return False
+
+        if '-' in word:
+            i = word.index('-')
+            if i == 0 or i == len(word) - 1:
+                return False
+            if not word[i - 1].islower() or not word[i + 1].islower():
+                return False
+
+        punctuation_count = sum(char in '!.,' for char in word)
+
+        if punctuation_count > 1:
+            return False
+
+        if punctuation_count == 1 and word[-1] not in '!.,':
+            return False
+
+        return True
+
+    return sum(is_valid(word) for word in sentence.split())
+
+
 assert countValidWords("cat and  dog") == 3
 assert countValidWords("!this  1-s b8d!") == 0
 assert countValidWords("alice and  bob are playing stone-game10") == 5
