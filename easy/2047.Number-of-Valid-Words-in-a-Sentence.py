@@ -41,6 +41,7 @@ Iterate through the string to split it by spaces.
 Hint 2
 Count the number of characters of each type (letters, numbers, hyphens, and punctuations).
 """
+import re
 
 
 # Time Complexity: O(n), where n - length of sentence
@@ -113,6 +114,14 @@ def countValidWords1(sentence: str) -> int:
         return True
 
     return sum(is_valid(word) for word in sentence.split())
+
+
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def countValidWords2(sentence: str) -> int:
+    TOKEN_PATTERN = re.compile(r"(?:[a-z]+(?:-[a-z]+)?[!.,]?|[!.,])")
+    TOKEN_FULLMATCH = TOKEN_PATTERN.fullmatch
+    return sum(map(bool, map(TOKEN_FULLMATCH, sentence.split())))
 
 
 assert countValidWords("cat and  dog") == 3
