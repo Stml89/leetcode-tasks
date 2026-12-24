@@ -52,6 +52,28 @@ def kthDistinct(arr: list[str], k: int) -> str:
     return ""
 
 
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+def kthDistinct1(arr: list[str], k: int) -> str:
+    seen: set[str] = set()
+    repeated: set[str] = set()
+
+
+    for word in arr:
+        if word in seen:
+            repeated.add(word)
+        else:
+            seen.add(word)
+
+    for word in arr:
+        if word not in repeated:
+            k -= 1
+            if k == 0:
+                return word
+
+    return ""
+
+
 assert kthDistinct(["d", "b", "c", "b", "c", "a"], 2) == "a"
 assert kthDistinct(["aaa", "aa", "a"], 1) == "aaa"
 assert kthDistinct(["a", "b", "a"], 3) == ""
